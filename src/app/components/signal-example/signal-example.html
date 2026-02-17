@@ -1,0 +1,23 @@
+<span>{{firstName}}</span>
+
+<br>
+
+<span>{{courseName()}}</span>
+
+<br>
+
+<button type="button" (click)="changeName()">Change name</button>
+<button type="button" (click)="incrementVideosNumber()">Add movie</button>
+
+<br>
+
+<span>{{courseDuration()}}</span>
+<a routerLink="summary">Go to summary</a><a routerLink="admin">go to admin</a>
+<router-outlet></router-outlet>
+
+<br>
+
+<p>{{testValue()}}</p>
+<p>{{oldValue}}</p>
+
+

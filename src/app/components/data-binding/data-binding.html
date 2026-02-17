@@ -1,0 +1,43 @@
+<p>data-binding works!</p>
+<table style="width: 100%;">
+    <tr>
+        <td>
+            {{courseName}}
+        </td>
+        <td>
+            {{productPrice}}
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <input type="text" value="{{courseName}}" />
+        </td>
+        <td>
+            <input [type]="inputType" [attr.maxlength]="maxLength" [minLength]="minLength" />
+        </td>
+        <td>
+            <p [class]="myClassName">This is an example paragraph</p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <button type="button" (click)="showWelcomeMessage()">Show message</button>
+        </td>
+        <td>
+            <button type="button" (click)="changeCourseName()">Change course name</button>
+        </td>
+        <td>
+            <select name="" id="" (change)="onCityChange()">
+                <option value="">Gdańsk</option>
+                <option value="">Gdynia</option>
+                <option value="">Sopot</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <p>Selected city: {{selectedCity}}</p>
+    </tr>
+    <tr>
+        <input type="text" [(ngModel)]="courseName">
+    </tr>
+</table>

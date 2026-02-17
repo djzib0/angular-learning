@@ -1,0 +1,110 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          
+          <!-- Header -->
+          <thead class="table-warning">
+            <tr>
+              <th>Employee ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Gender</th>
+              <th>Date of Joining</th>
+              <th>Employee Type</th>
+              <th>Salary</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <!-- Data Row -->
+          <tbody>
+            @if (allDepartments().length > 0) {
+              @for (items of allEmployees(); track $index ) {
+                <tr>
+                  <td>{{items.employeeId}}</td>
+                  <td>{{items.fullName}}</td>
+                  <td>{{items.email}}</td>
+                  <td>{{items.phone}}</td>
+                  <td>{{items.gender}}</td>
+                  <td>{{items.dateOfJoining | date:'yyyy-MM-dd'}}</td>
+                  <td>{{items.employeeType}}</td>
+                  <td>{{items.salary}}</td>
+                  <td>{{items.departmentName}}</td>
+                  <td>{{items.designationName}}</td>
+                  
+  
+                  <!-- Action Buttons -->
+                  <td class="text-center">
+                    <button
+                      class="btn btn-sm btn-outline-primary me-2"
+                      (click)="onEditEmployee(items)"
+                      >
+                      Edit
+                    </button>
+  
+                    <button 
+                      class="btn btn-sm btn-outline-danger"
+                      >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning fw-bold">
+            Employee Form
+        </div>
+
+        <div class="card-body">
+            <form [formGroup]="employeeForm">
+
+                <div class="row g-3">
+
+                    <!-- Full Name -->
+                    <div class="col-md-4">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" formControlName="fullName" name="fullName">
+                    </div>
+
+
+                    <!-- Buttons -->
+                    <div class="mt-4 text-end">
+                        <button type="button" class="btn btn-secondary me-2">
+                            Cancel
+                        </button>
+                        @if (isEdited() === false) {
+                          <button type="submit" class="btn btn-warning"
+                              (click)="onSaveEmployee()"
+                          >
+                              Save Employee
+                          </button>
+                        }
+                        @else {
+                          <button type="submit" class="btn btn-warning"
+                              (click)="updateEmployee()"
+                          >
+                              Update Employee
+                          </button>
+                        }
+                        
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

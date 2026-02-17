@@ -1,0 +1,47 @@
+<form #formData="ngForm" class="container mt-4">
+  <div class="mb-3">
+    <label for="id" class="form-label">ID</label>
+    <input type="number" [(ngModel)]="userObj.id" class="form-control" id="id" name="id">
+  </div>
+
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" #name="ngModel" [(ngModel)]="userObj.name" class="form-control" id="name" name="name" required minlength="5">
+    @if (name.touched) {
+        <div class="text-danger">
+            @if (name.errors?.['required']) {
+                <span>This is required</span>
+            } @else if (name.errors?.["minlength"]) {
+                <span>Min 5 chars needed</span>
+            }
+        </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input type="text" [(ngModel)]="userObj.username" class="form-control" id="username" name="username">
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" [(ngModel)]="userObj.email" class="form-control" id="email" name="email">
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" [(ngModel)]="userObj.password" class="form-control" id="password" name="password">
+  </div>
+
+  <div class="mb-3">
+    <label for="ciyt" class="form-label">City</label>
+    <input type="text" [(ngModel)]="userObj.city" class="form-control" id="city" name="city">
+  </div>
+
+  <div class="mb-3">
+    <label for="state" class="form-label">State</label>
+    <input type="text" [(ngModel)]="userObj.state" class="form-control" id="state" name="state">
+  </div>
+
+  <button type="submit" [disabled]="formData.invalid" class="btn btn-primary">Submit</button>
+</form>

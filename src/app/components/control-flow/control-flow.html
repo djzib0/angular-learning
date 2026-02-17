@@ -1,0 +1,92 @@
+<p>control-flow works!</p>
+<table>
+    <tr>
+        <td>
+            @if(isParagraphVisible) {
+                <p>This is Sample Paragraph</p>
+            } @else {
+                <p>isParagraphVisible has false value</p>
+            }
+        </td>
+        <td>
+            <button class="btn btn-success" type="button" (click)="showP()">Show P</button>
+        </td>
+        <td>
+            <button class="btn btn-success" type="button" (click)="hideP()">Hide P</button>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @if (monthName === "jan") {
+                <span>January</span>
+            } @else if (monthName === "feb") {
+                <span>February</span>
+            } @else if (monthName === "mar") {
+                <span>March</span>
+            } @else if (monthName === "apr") {
+                <span>April</span>
+            } @else {
+                <span>Wrong input!</span>
+            }
+        </td>
+        <td>
+            <input type="text" [(ngModel)]="monthName" />
+        </td>
+        <td>
+            <ul>
+                @for (item of cityList; track $index) {
+                    <li>{{item}}</li>
+                }
+            </ul>
+        </td>
+        <td>
+            <select name="" id="" [(ngModel)]="chosenCity">
+                @for (item of cityList; track $index) {
+                    <option value="{{item}}">{{item}}</option>
+                }
+            </select>
+        </td>
+        <td>
+            @if (chosenCity != "") {
+                <p>The chosen city is {{chosenCity}}</p>
+            } @else {
+                <p>Make a choice man.</p>
+            }
+        </td>
+    </tr>
+    
+</table>
+<table>
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>City</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (student of studentList; track $index) {
+            <tr>
+                <td id="{{$index}}">{{$index + 1}}</td>
+                <td>{{student.name}}</td>
+                <td>{{student.city}}</td>
+                <td>{{student.isActive ? "Active" : "Not Active"}}</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<input type="checkbox" [(ngModel)]="signalState">
+
+<button type="button" (click)="checkCheckbox()">Check checkbox</button>
+
+<input type="number" [(ngModel)]="testNumber">
+
+<p>{{testMessage()}}</p>
+
+
+
+@if (signalState()) {
+    <p>Showing state</p>
+}

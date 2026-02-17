@@ -1,3 +1,106 @@
 import { Routes } from '@angular/router';
+import { Admin } from './components/admin/admin';
+import { ControlFlow } from './components/control-flow/control-flow';
+import { DataBinding } from './components/data-binding/data-binding';
+import { SignalExample } from './components/signal-example/signal-example';
+import { Summary } from './components/summary/summary';
+import { AttDirective } from './components/att-directive/att-directive';
+import { GetApi } from './components/get-api/get-api';
+import { User } from './components/user/user';
+import { NotFound } from './components/not-found/not-found';
+import { DynamicCssClass } from './components/dynamic-css-class/dynamic-css-class';
+import { UserMaster } from './components/user-master/user-master';
+import { ReactiveForm } from './components/reactive-form/reactive-form';
+import { BatchMaster } from './components/batch-master/batch-master';
+import { TestForm } from './components/test-form/test-form';
+import { EmployeeApp } from './components/employee-app/employee-app';
+import { EmployeesDetails } from './components/employee-app/employees-details/employees-details';
+import { EmployeesList } from './components/employee-app/employees-list/employees-list';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path:'',
+        redirectTo: 'data-binding',
+        pathMatch: 'full'
+    },
+    {
+        path:'admin',
+        component: Admin
+    },
+    {
+        path:'control-flow-statement',
+        component: ControlFlow,
+    },
+    {
+        path:'data-binding',
+        component: DataBinding,
+    },
+    {
+        path:'signal',
+        component: SignalExample,
+        children: [
+            {
+                path: "summary",
+                component: Summary
+            },
+            {
+                path: "admin",
+                component: Admin
+            }
+        ]
+    },
+    {
+        path: 'directives',
+        component: AttDirective
+    },
+    {
+        path: 'get-api',
+        component: GetApi
+    },
+    {
+        path: 'users',
+        component: User
+    },
+    {
+        path: 'dynamic-css-class',
+        component: DynamicCssClass
+    },
+    {
+        path: 'userMasters',
+        component: UserMaster
+    },
+    {
+        path: 'reactive-form',
+        component: ReactiveForm
+    },
+    {
+        path: 'batch-master',
+        component: BatchMaster
+    },
+    {
+        path: 'test-form',
+        component: TestForm
+    },
+    {
+        path: 'employee-app',
+        component: EmployeeApp,
+        children: [
+            {
+                path: '',
+                component: EmployeesList
+            },
+            {
+                path: ':id',
+                component: EmployeesDetails
+            },
+        ]
+    },
+    // {
+    //     path: 'employee-details/:id',
+    //     component: EmployeesDetails
+    // },
+    {
+        path: '**',
+        component: NotFound
+    },
+];

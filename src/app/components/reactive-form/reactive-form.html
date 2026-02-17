@@ -1,0 +1,48 @@
+<form [formGroup]="userForm" class="container mt-4">
+
+  <!-- <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" #name="ngModel" [(ngModel)]="userObj.name" class="form-control" id="name" name="name" required minlength="5">
+    @if (name.touched) {
+        <div class="text-danger">
+            @if (name.errors?.['required']) {
+                <span>kThis is required</span>
+            } @else if (name.errors?.["minlength"]) {
+                <span>Min 5 chars needed</span>
+            }
+        </div>
+    }
+  </div> -->
+
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" formControlName="name" class="form-control" id="name" name="name">
+    @if (userForm.controls['name'].touched) {
+        <div class="text-danger">
+            @if (userForm.controls['name'].errors?.['required']) {
+                <span>This is required</span>
+            } @else if (userForm.controls['name'].errors?.['minlength']) {
+                <span> Min 4 Char needed</span>
+            }
+        </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="userName" class="form-label">Username</label>
+    <input type="text" formControlName="userName" class="form-control" id="userName" name="userName">
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" formControlName="email" class="form-control" id="email" name="email">
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" formControlName="password" class="form-control" id="password" name="password">
+  </div>
+
+  <button type="submit" [disabled]="userForm.invalid" class="btn btn-primary">Submit</button>
+
+</form>

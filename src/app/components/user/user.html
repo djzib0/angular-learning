@@ -1,0 +1,95 @@
+<div class="row">
+    <div class="col-7">
+        <div class="card">
+            <div class="card-header bg-success">
+                User List
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Sr No</th>
+                            <th>User Id</th>
+                            <th>Email</th>
+                            <th>Full Name</th>
+                            <th>Mobile No</th>
+                            <th>Password</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (item of usersList(); track $index) {
+                            <tr>
+                                <td>{{$index + 1}}</td>
+                                <td>{{item.userId}}</td>
+                                <td>{{item.emailId}}</td>
+                                <td>{{item.fullName}}</td>
+                                <td>{{item.mobileNo}}</td>
+                                <td>{{item.password}}</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm" (click)="onEdit(item)">Edit</button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm">Delete</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table> 
+            </div>
+        </div>
+    </div>
+    <div class="col-5">
+        <div class="card">
+            <div class="card-header bg-success">
+                New User Form
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <label for="">Email</label>
+                        <input type="text" [(ngModel)]="editedUser.emailId" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Password</label>
+                        <input type="text" [(ngModel)]="editedUser.password" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Full Name</label>
+                        <input type="text" [(ngModel)]="editedUser.fullName" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Mobile number</label>
+                        <input type="text" [(ngModel)]="editedUser.mobileNo" class="form-control">
+                    </div>
+                </div>
+                <div class="row pt-3">
+                    <div class="col-6 text-center">
+                        <button class="btn btn-secondary" (click)="onReset()">Reset</button>
+                    </div>
+                    <div class="col-6 text-center">
+                        <button class="btn btn-success" (click)="onSaveUser()">Save</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <label for="">User Id to delete</label>
+                        <input type="text" [(ngModel)]="userIdInput" class="form-control">
+                    </div>
+
+                </div>
+                <div class="row pt-3">
+                    <div class="col-6 text-center">
+                        <!-- <button class="btn btn-success" (click)="onDeleteUser(userIdInput)">Delete user</button> -->
+                    </div>
+                    <div class="col-6 text-center">
+                        @if (editedUser.userId === 0) {
+                            <button class="btn btn-success" (click)="onSaveUser()">Save</button>
+                        } @else {
+                            <button class="btn btn-warning" (click)="onUpdate(editedUser.userId)">Update</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

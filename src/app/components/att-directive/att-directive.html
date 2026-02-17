@@ -1,0 +1,49 @@
+<div class="row">
+    <div class="col-3">
+        <div class="p-3" [ngClass]="div1ClassName()" >
+            Div 1 -  {{div1ClassName()}}
+        </div>
+    </div>
+    <div class="col-3" >
+        <div class="p-3" [ngStyle]="{'background-color': isDiv2Green === true ? 'blue' : 'red'}">
+            Div - 2
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-3">
+        <button class="btn btn-success" (click)="setBgClass('bg-success')">Green</button>
+        <button class="btn btn-danger" (click)="setBgClass('bg-danger')">Red</button>
+    </div>
+    <div class="col-3">'
+        <button class="btn btn-success" (click)="toggleBg()">Toggle BG color</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        firstName => {{firstName}}
+        <br>
+        capitalized firstName => {{firstName | uppercase}}
+    </div>
+    <div class="col-3">
+        firstName => {{courseName}}
+        <br>
+        lower case courseName => {{courseName | lowercase}}
+    </div>
+    <div class="col-3">
+        amount => {{amount}}
+        <br>
+        amount => {{amount | currency}}
+    </div>
+    <div class="col-3">
+        rollNoList => {{rollNoList}}
+        <br>
+        rollNoList => {{rollNoList | slice: 0: 3}}
+    </div>
+    <div class="col-3">
+        student => {{student}}
+        <br>
+        student => {{student | json }}
+    </div>
+</div>
