@@ -1,0 +1,12 @@
+{
+    "folder-color.pathColors": [
+        {
+            "folderPath": "angular-tutorial\\src\\app\\components\\",
+            "color": "foldercolorizer.color_33cc33"
+        },
+        {
+            "folderPath": "angular-tutorial\\src\\app\\services\\",
+            "color": "foldercolorizer.color_9966ff"
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+@if (store.loading()) {
+    <div>Loading...</div>
+} @else if (!store.loading() && store.employees()) {
+    <div class="container d-flex justify-content-center">
+  <div style="max-width: 800px; width: 100%;">
+
+    <table class="table table-bordered table-hover table-sm text-center align-middle">
+      
+      <thead class="table-warning">
+        <tr>
+          <!-- <th>ID</th> -->
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Gender</th>
+          <th>Joining Date</th>
+          <th>Type</th>
+          <th>Salary</th>
+          <th>Department</th>
+          <th>Designation</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (emp of store.employees(); track $index) {
+            <tr
+                [routerLink]="[emp.employeeId]"
+                style='cursor: pointer'
+            >
+              <!-- <td>{{ emp.employeeId }}</td> -->
+              <td>{{ emp.fullName }}</td>
+              <td>{{ emp.email }}</td>
+              <td>{{ emp.phone }}</td>
+              <td>{{ emp.gender }}</td>
+              <td>{{ emp.dateOfJoining | date }}</td>
+              <td>{{ emp.employeeType }}</td>
+              <td>{{ emp.salary }}</td>
+              <td>{{ emp.departmentName }}</td>
+              <td>{{ emp.designationName }}</td>
+    
+              <td>
+                <!-- <button class="btn btn-sm btn-primary me-1"
+                        (click)="onEdit(emp)">
+                  Edit
+                </button>
+    
+                <button class="btn btn-sm btn-danger"
+                        (click)="onDelete(emp.employeeId)">
+                  Delete
+                </button> -->
+              </td>
+            </tr>
+        }
+      </tbody>
+
+    </table>
+
+  </div>
+</div>
+}

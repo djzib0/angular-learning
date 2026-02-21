@@ -15,7 +15,7 @@ import { BatchMaster } from './components/batch-master/batch-master';
 import { TestForm } from './components/test-form/test-form';
 import { EmployeeApp } from './components/employee-app/employee-app';
 import { EmployeesDetails } from './components/employee-app/employees-details/employees-details';
-import { EmployeesList } from './components/employee-app/employees-list/employees-list';
+import { EmployeesList } from './employee/components/employees-list/employees-list';
 
 export const routes: Routes = [
     {
