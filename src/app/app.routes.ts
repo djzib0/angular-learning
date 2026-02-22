@@ -16,6 +16,7 @@ import { TestForm } from './components/test-form/test-form';
 import { EmployeeApp } from './components/employee-app/employee-app';
 import { EmployeesDetails } from './components/employee-app/employees-details/employees-details';
 import { EmployeesList } from './employee/components/employees-list/employees-list';
+import { SurveysList } from './survey/components/surveys-list/surveys-list';
 
 export const routes: Routes = [
     {
@@ -95,6 +96,11 @@ export const routes: Routes = [
             },
         ]
     },
+    {
+        path: 'survey',
+        component: SurveysList
+    },
+
     // {
     //     path: 'employee-details/:id',
     //     component: EmployeesDetails

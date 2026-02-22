@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      Users List
+    </div>
+
+    <div class="card-body p-0">
+      <table class="table table-hover table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>User ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Mobile No</th>
+          </tr>
+        </thead>
+        <tbody>
+            @if (store.allUsers()) {
+                @for (user of store.allUsers(); track $index) {
+                    <tr>
+                      <td>{{ user.userId }}</td>
+                      <td>{{ user.fullName }}</td>
+                      <td>{{ user.emailId }}</td>
+                      <td>{{ user.mobileNo }}</td>
+                    </tr>
+                }
+            }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
