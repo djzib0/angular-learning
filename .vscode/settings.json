@@ -7,6 +7,10 @@
         {
             "folderPath": "angular-tutorial\\src\\app\\services\\",
             "color": "foldercolorizer.color_9966ff"
+        },
+        {
+            "folderPath": "angular-tutorial\\src\\app\\college\\",
+            "color": "foldercolorizer.color_cccc00"
         }
     ]
 }
