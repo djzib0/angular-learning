@@ -15,9 +15,9 @@ import { BatchMaster } from './components/batch-master/batch-master';
 import { TestForm } from './components/test-form/test-form';
 import { EmployeeApp } from './components/employee-app/employee-app';
 import { EmployeesDetails } from './components/employee-app/employees-details/employees-details';
-import { EmployeesList } from './employee/components/employees-list/employees-list';
 import { SurveysList } from './survey/components/surveys-list/surveys-list';
 import { CollegeUsersList } from './college/components/college-users-list/college-users-list';
+import { EmployeeList } from './employee/components/employee-list/employee-list';
 
 export const routes: Routes = [
     {
@@ -85,17 +85,17 @@ export const routes: Routes = [
     },
     {
         path: 'employee-app',
-        component: EmployeeApp,
-        children: [
-            {
-                path: '',
-                component: EmployeesList
-            },
-            {
-                path: ':id',
-                component: EmployeesDetails
-            },
-        ]
+        component: EmployeeList,
+        // children: [
+        //     {
+        //         path: '',
+        //         component: EmployeesList
+        //     },
+        //     {
+        //         path: ':id',
+        //         component: EmployeesDetails
+        //     },
+        // ]
     },
     {
         path: 'survey',

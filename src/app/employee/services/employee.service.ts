@@ -1,31 +1,19 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { EmployeeType } from '../models/employee.models';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EmployeeService {
 
-  private apiUrl = "https://api.freeprojectapi.com/api/EmployeeApp"
+  apiUrl = "https://api.freeprojectapi.com/api/EmployeeApp"
 
   constructor(private http: HttpClient) {};
 
-  getAll(): Observable<Employee[]> {
-    return this.http.get<Employee[]>(`${this.apiUrl}/GetEmployees`)
+  getAllEmployees(): Observable<EmployeeType[]> {
+    return this.http.get<EmployeeType[]>(`${this.apiUrl}/GetEmployees`)
   }
-
-}
-
-export type Employee = {
-  employeeId: number,
-  fullName: string,
-  email: string,
-  phone: string,
-  gender: string,
-  dateOfJoining: Date,
-  employeeType: string,
-  salary: number,
-  departmentName: string,
-  designationName: string,
+  
 }

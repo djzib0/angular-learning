@@ -30,8 +30,9 @@ export class CollegeStore {
     })
   }
 
-  setSelectedUser(user: CollegeUser) {
+  setSelectedUser(user: CollegeUser | null) {
     this.selectedUser.set(user);
+    console.log("clicked", user)
   }
   
 }

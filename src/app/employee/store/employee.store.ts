@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { EmployeeType } from '../models/employee.models';
 import { EmployeeService } from '../services/employee.service';
 
 @Injectable({
@@ -6,38 +7,24 @@ import { EmployeeService } from '../services/employee.service';
 })
 export class EmployeeStore {
 
-  employees = signal<Employee[]>([]);
+  allEmployees = signal<EmployeeType[] | null>(null);
   loading = signal(false);
-  error = signal<string | null>(null);
 
   constructor(private service: EmployeeService) {};
 
-  loadEmployees() {
+  loadAllEmployees() {
     this.loading.set(true);
 
-    this.service.getAll().subscribe({
+    this.service.getAllEmployees().subscribe({
       next: (res: any) => {
-        this.employees.set(res);
-        this.loading.set(false);
-      }, error: (error: any) => {
-        this.error.set("Failed to load employees")
+        console.log(res)
+        this.allEmployees.set(res);
+      },
+      error: (error: any) => {
+        console.log(error)
       }
     })
   }
+
   
 }
-
-export type Employee = {
-  employeeId: number,
-  fullName: string,
-  email: string,
-  phone: string,
-  gender: string,
-  dateOfJoining: Date,
-  employeeType: string,
-  salary: number,
-  departmentName: string,
-  designationName: string,
-}
-
-

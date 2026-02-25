@@ -19,6 +19,11 @@ export class CollegeUsersList {
 
   ngOnInit() {
     this.store.loadUsers();
+    this.store.setSelectedUser(null);
+  }
+
+  selectUser(selectedName: string): void {
+    this.userForm.patchValue({userName: selectedName} )
   }
 
 }

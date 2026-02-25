@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EmployeesList } from './employees-list';
+import { EmployeeList } from './employee-list';
 
-describe('EmployeesList', () => {
-  let component: EmployeesList;
-  let fixture: ComponentFixture<EmployeesList>;
+describe('EmployeeList', () => {
+  let component: EmployeeList;
+  let fixture: ComponentFixture<EmployeeList>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EmployeesList]
+      imports: [EmployeeList]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EmployeesList);
+    fixture = TestBed.createComponent(EmployeeList);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
