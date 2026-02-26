@@ -15,5 +15,9 @@ export class EmployeeService {
   getAllEmployees(): Observable<EmployeeType[]> {
     return this.http.get<EmployeeType[]>(`${this.apiUrl}/GetEmployees`)
   }
+
+  getEmployeeById(id: number): Observable<EmployeeType> {
+    return this.http.get<EmployeeType>(`${this.apiUrl}/${id}`)
+  }
   
 }

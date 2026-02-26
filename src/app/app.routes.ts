@@ -13,11 +13,11 @@ import { UserMaster } from './components/user-master/user-master';
 import { ReactiveForm } from './components/reactive-form/reactive-form';
 import { BatchMaster } from './components/batch-master/batch-master';
 import { TestForm } from './components/test-form/test-form';
-import { EmployeeApp } from './components/employee-app/employee-app';
-import { EmployeesDetails } from './components/employee-app/employees-details/employees-details';
 import { SurveysList } from './survey/components/surveys-list/surveys-list';
 import { CollegeUsersList } from './college/components/college-users-list/college-users-list';
 import { EmployeeList } from './employee/components/employee-list/employee-list';
+import { EmployeeDetails } from './employee/components/employee-details/employee-details';
+import { EmployeeSection } from './employee/components/employee-section/employee-section';
 
 export const routes: Routes = [
     {
@@ -85,17 +85,17 @@ export const routes: Routes = [
     },
     {
         path: 'employee-app',
-        component: EmployeeList,
-        // children: [
-        //     {
-        //         path: '',
-        //         component: EmployeesList
-        //     },
-        //     {
-        //         path: ':id',
-        //         component: EmployeesDetails
-        //     },
-        // ]
+        component: EmployeeSection,
+        children: [
+            {
+                path: 'employee-list',
+                component: EmployeeList
+            },
+            {
+                path: ':id',
+                component: EmployeeDetails
+            },
+        ]
     },
     {
         path: 'survey',

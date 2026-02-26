@@ -1,4 +1,8 @@
 <p>employee-list works!</p>
 @for (employee of store.allEmployees(); track $index) {
-    <p>{{employee.fullName}}</p>
+    <div [routerLink]="[`../${employee.employeeId}`]">
+        <p>{{employee.employeeId}} - {{employee.fullName}}</p>
+    </div>
 }
+
+<router-outlet></router-outlet>
