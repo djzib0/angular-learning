@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { EmployeeStore } from '../../store/employee.store';
 import { RouterLink, RouterOutlet } from "@angular/router";
 
@@ -9,11 +9,17 @@ import { RouterLink, RouterOutlet } from "@angular/router";
   styleUrl: './employee-list.css',
 })
 export class EmployeeList {
+
+  showPhone = signal<boolean>(false);
   
   constructor (public store: EmployeeStore) {};
 
   ngOnInit() {
     this.store.loadAllEmployees();
+  }
+
+  toggleShowPhone(): void {
+    this.showPhone.set(!this.showPhone())
   }
 
 }

@@ -18,6 +18,7 @@ import { CollegeUsersList } from './college/components/college-users-list/colleg
 import { EmployeeList } from './employee/components/employee-list/employee-list';
 import { EmployeeDetails } from './employee/components/employee-details/employee-details';
 import { EmployeeSection } from './employee/components/employee-section/employee-section';
+import { EmployeeForm } from './employee/components/employee-form/employee-form';
 
 export const routes: Routes = [
     {
@@ -88,11 +89,15 @@ export const routes: Routes = [
         component: EmployeeSection,
         children: [
             {
-                path: 'employee-list',
+                path: 'employees',
                 component: EmployeeList
             },
             {
-                path: ':id',
+                path: 'employees/new',
+                component: EmployeeForm
+            },
+            {
+                path: 'employees/:id',
                 component: EmployeeDetails
             },
         ]

@@ -18,5 +18,4 @@ export class EmployeeDetails {
     this.store.loadEmployeeById(id);
   }
 
-
 }

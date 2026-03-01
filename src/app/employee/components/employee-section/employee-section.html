@@ -1,2 +1,30 @@
-<p routerLink="employee-list">Employees list</p>
-<router-outlet></router-outlet>
+<div class="container-fluid mt-3">
+
+  <!-- Secondary Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border rounded px-3 mb-3">
+    
+    <span class="navbar-brand fw-semibold">Employees</span>
+
+    <div class="navbar-nav">
+      <a
+        class="nav-link"
+        routerLink="employees"
+        routerLinkActive="active"
+        >
+        List
+      </a>
+
+      <a
+        class="nav-link"
+        routerLink="employees/new"
+        routerLinkActive="active">
+        Add Employee
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- Child views -->
+  <router-outlet></router-outlet>
+
+</div>

@@ -10,3 +10,8 @@ export type EmployeeType = {
     departmentName: string,
     designationName: string
 }
+
+export type EmployeeFormType = {
+    employeeId: number,
+    fullName: string,
+}

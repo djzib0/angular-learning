@@ -1,8 +1,72 @@
-<p>employee-list works!</p>
-@for (employee of store.allEmployees(); track $index) {
-    <div [routerLink]="[`../${employee.employeeId}`]">
-        <p>{{employee.employeeId}} - {{employee.fullName}}</p>
+<button type="button" (click)="toggleShowPhone()">Show phone numbers</button>
+<div class="container mt-3">
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <button
+        class="nav-link">
+        Employees
+      </button>
+    </li>
+    <li class="nav-item">
+      <button
+        class="nav-link"
+        >
+        Details
+      </button>
+    </li>
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="tab-content">
+
+    <!-- LIST TAB -->
+    <div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped table-hover small align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Designation</th>
+              @if (showPhone()) {
+                <th>Phone</th>
+              }k
+            </tr>
+          </thead>
+          <tbody>
+            @for (emp of store.allEmployees(); track $index) {
+                <tr
+                  [routerLink]="[`../${emp.employeeId}`]"
+                  style="cursor: pointer">
+                  <td>{{ emp.employeeId }}</td>
+                  <td>{{ emp.fullName }}</td>
+                  <td class="text-truncate" style="max-width: 180px;">
+                    {{ emp.email }}
+                  </td>
+                  <td>{{ emp.departmentName }}</td>
+                  <td>{{ emp.designationName }}</td>
+                  @if (showPhone()) {
+                        <td>{{ emp.phone }}</td>
+                    }
+                </tr>
+    
+                
+            }
+            @if (store.allEmployees()?.length === 0) {
+                <tr>
+                  <td colspan="4" class="text-center text-muted">
+                    No employees found
+                  </td>
+                </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
-}
+  </div>
+</div>
 
 <router-outlet></router-outlet>
